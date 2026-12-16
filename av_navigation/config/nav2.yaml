@@ -34,10 +34,10 @@ amcl:
     max_beams: 60                         # Max number of beams to use (reduces computation)
     
     # Laser Likelihood Field Mixture Weights (must sum to ~1.0)
-    z_hit: 0.5      # Weight for correct range measurements
+    z_hit: 0.45     # Weight for correct range measurements
     z_short: 0.05   # Weight for short readings (unexpected obstacles)
     z_max: 0.05     # Weight for max range readings
-    z_rand: 0.5     # Weight for random measurements (noise)
+    z_rand: 0.45    # Weight for random measurements (noise)
     
     # Laser Likelihood Field Parameters
     sigma_hit: 0.2      # Std dev of Gaussian for hit distribution (m)
@@ -525,7 +525,7 @@ waypoint_follower:
 velocity_smoother:
   ros__parameters:
     use_sim_time: False
-    smoothing_frequency: 5.0  # Smoothing rate (Hz)
+    smoothing_frequency: 20.0 # Smoothing rate (Hz) - matches controller_server
     scale_velocities: False   # Don't scale velocities
     feedback: "OPEN_LOOP"     # Open-loop control (no odometry feedback)
     
@@ -574,7 +574,7 @@ collision_monitor:
     scan:
       type: "scan"
       topic: "scan"
-      min_height: 0.15  # Min height to consider (m)
+      min_height: -0.2  # Min height to consider (m) - laser sits at z=0.0 in base_link
       max_height: 2.0   # Max height to consider (m)
       enabled: True
 
